@@ -43,3 +43,43 @@ target_link_libraries(PetalBoard PRIVATE
     juce::juce_recommended_lto_flags
     juce::juce_recommended_warning_flags
 )
+
+# ---------- Tests ----------
+
+FetchContent_Declare(
+    Catch2
+    GIT_REPOSITORY https://github.com/catchorg/Catch2.git
+    GIT_TAG        v3.5.4
+    GIT_SHALLOW    TRUE
+)
+FetchContent_MakeAvailable(Catch2)
+
+juce_add_console_app(PetalBoardTests
+    PRODUCT_NAME "PetalBoardTests"
+)
+
+juce_generate_juce_header(PetalBoardTests)
+
+target_sources(PetalBoardTests PRIVATE
+    tests/SmokeTest.cpp
+)
+
+target_compile_definitions(PetalBoardTests PRIVATE
+    JUCE_WEB_BROWSER=0
+    JUCE_USE_CURL=0
+    JUCE_USE_MP3AUDIOFORMAT=1
+)
+
+target_include_directories(PetalBoardTests PRIVATE src)
+
+target_link_libraries(PetalBoardTests PRIVATE
+    Catch2::Catch2WithMain
+    juce::juce_dsp
+    juce::juce_audio_formats
+    juce::juce_recommended_config_flags
+    juce::juce_recommended_warning_flags
+)
+
+include(CTest)
+include(Catch)
+catch_discover_tests(PetalBoardTests)
