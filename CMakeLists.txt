@@ -63,7 +63,9 @@ juce_generate_juce_header(PetalBoardTests)
 target_sources(PetalBoardTests PRIVATE
     tests/SmokeTest.cpp
     tests/audio/GainPedalTest.cpp
+    tests/audio/EffectChainTest.cpp
     src/audio/effects/GainPedal.cpp
+    src/audio/EffectChain.cpp
 )
 
 target_compile_definitions(PetalBoardTests PRIVATE
