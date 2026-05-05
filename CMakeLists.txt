@@ -26,7 +26,14 @@ juce_generate_juce_header(PetalBoard)
 target_sources(PetalBoard PRIVATE
     src/Main.cpp
     src/MainComponent.cpp
+    src/audio/EffectChain.cpp
+    src/audio/ChainedAudioSource.cpp
+    src/audio/AudioEngine.cpp
+    src/audio/OfflineRenderer.cpp
+    src/audio/effects/GainPedal.cpp
 )
+
+target_include_directories(PetalBoard PRIVATE src)
 
 target_compile_definitions(PetalBoard PRIVATE
     JUCE_WEB_BROWSER=0
