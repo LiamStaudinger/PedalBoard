@@ -5,13 +5,29 @@ MainComponent::MainComponent()
     addAndMakeVisible(openButton);
     addAndMakeVisible(playButton);
     addAndMakeVisible(stopButton);
+    addAndMakeVisible(driveSlider);
+    addAndMakeVisible(driveLabel);
     addAndMakeVisible(gainSlider);
     addAndMakeVisible(gainLabel);
     addAndMakeVisible(statusLabel);
 
-    auto pedal = std::make_unique<GainPedal>();
-    gainPedalPtr = pedal.get();
-    engine.getChain().addPedal(std::move(pedal));
+    auto distortion = std::make_unique<DistortionPedal>();
+    distortionPedalPtr = distortion.get();
+    engine.getChain().addPedal(std::move(distortion));
+
+    auto gain = std::make_unique<GainPedal>();
+    gainPedalPtr = gain.get();
+    engine.getChain().addPedal(std::move(gain));
+
+    driveSlider.setRange(1.0, 20.0, 0.1);
+    driveSlider.setValue(1.0, juce::dontSendNotification);
+    driveSlider.setSliderStyle(juce::Slider::LinearHorizontal);
+    driveSlider.setTextBoxStyle(juce::Slider::TextBoxRight, false, 60, 20);
+    driveSlider.onValueChange = [this]
+    {
+        if (distortionPedalPtr != nullptr)
+            distortionPedalPtr->setDrive((float)driveSlider.getValue());
+    };
 
     gainSlider.setRange(0.0, 2.0, 0.01);
     gainSlider.setValue(1.0, juce::dontSendNotification);
@@ -23,6 +39,7 @@ MainComponent::MainComponent()
             gainPedalPtr->setGain((float)gainSlider.getValue());
     };
 
+    driveLabel.attachToComponent(&driveSlider, true);
     gainLabel.attachToComponent(&gainSlider, true);
     statusLabel.setText("No file loaded", juce::dontSendNotification);
     statusLabel.setJustificationType(juce::Justification::centredLeft);
@@ -59,6 +76,11 @@ void MainComponent::resized()
     transportRow.removeFromLeft(8);
     stopButton.setBounds(transportRow.removeFromLeft(120));
     area.removeFromTop(20);
+
+    auto driveRow = area.removeFromTop(36);
+    driveRow.removeFromLeft(50);
+    driveSlider.setBounds(driveRow);
+    area.removeFromTop(8);
 
     auto gainRow = area.removeFromTop(36);
     gainRow.removeFromLeft(50);

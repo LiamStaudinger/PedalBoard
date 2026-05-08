@@ -3,6 +3,7 @@
 #include <juce_gui_extra/juce_gui_extra.h>
 #include "audio/AudioEngine.h"
 #include "audio/effects/GainPedal.h"
+#include "audio/effects/DistortionPedal.h"
 
 class MainComponent : public juce::Component, private juce::Timer
 {
@@ -19,11 +20,14 @@ private:
     void updateButtons();
 
     AudioEngine engine;
+    DistortionPedal* distortionPedalPtr { nullptr };
     GainPedal* gainPedalPtr { nullptr };
 
     juce::TextButton openButton  { "Load file..." };
     juce::TextButton playButton  { "Play" };
     juce::TextButton stopButton  { "Stop" };
+    juce::Slider     driveSlider;
+    juce::Label      driveLabel  { {}, "Drive" };
     juce::Slider     gainSlider;
     juce::Label      gainLabel   { {}, "Gain" };
     juce::Label      statusLabel;

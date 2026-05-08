@@ -31,6 +31,7 @@ target_sources(PetalBoard PRIVATE
     src/audio/AudioEngine.cpp
     src/audio/OfflineRenderer.cpp
     src/audio/effects/GainPedal.cpp
+    src/audio/effects/DistortionPedal.cpp
 )
 
 target_include_directories(PetalBoard PRIVATE src)
